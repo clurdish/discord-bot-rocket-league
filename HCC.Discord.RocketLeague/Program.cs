@@ -17,18 +17,22 @@ public class Program
             {
                 builder.AddUserSecrets<Program>();
             })
-            .ConfigureDiscordHost((context, config) =>
+            .ConfigureServices((context, services) =>
             {
-                config.SocketConfig = new DiscordSocketConfig
+                services.AddDiscordHost((config, _) =>
                 {
-                    LogLevel = LogSeverity.Verbose,
-                    AlwaysDownloadUsers = true,
-                    MessageCacheSize = 200,
-                };
+                    config.SocketConfig = new DiscordSocketConfig
+                    {
+                        LogLevel = LogSeverity.Verbose,
+                        AlwaysDownloadUsers = true,
+                        MessageCacheSize = 200,
+                    };
 
-                config.Token = context.Configuration.GetValue<string>("Discord:Bot:Token");
+                    config.Token = context.Configuration.GetValue<string>("Discord:Bot:Token")
+                        ?? throw new InvalidOperationException("Discord:Bot:Token is not configured.");
+                });
+                ConfigureServices(context, services);
             })
-            .ConfigureServices(ConfigureServices)
             .Build();
 
         await host.RunAsync();

@@ -2,7 +2,6 @@
 using Discord;
 using Microsoft.Extensions.Logging;
 using Microsoft.Azure.WebJobs;
-using System.Configuration;
 using HCC.Discord.RocketLeague.Domain;
 using Microsoft.Extensions.Configuration;
 
