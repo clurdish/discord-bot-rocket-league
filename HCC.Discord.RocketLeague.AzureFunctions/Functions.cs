@@ -1,18 +1,20 @@
-using System;
-using Microsoft.Azure.WebJobs;
-using Microsoft.Azure.WebJobs.Host;
+using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
 
-namespace HCC.Discord.RocketLeague.AzureFunctions
+namespace HCC.Discord.RocketLeague.AzureFunctions;
+
+public class Functions
 {
-    public class Functions
+    private readonly ILogger<Functions> _logger;
+
+    public Functions(ILogger<Functions> logger)
     {
-        [FunctionName("Function1")]
-        public void Run([TimerTrigger("0 */5 * * * *")]TimerInfo myTimer, ILogger log)
-        {
-            log.LogInformation($"C# Timer trigger function executed at: {DateTime.Now}");
+        _logger = logger;
+    }
 
-
-        }
+    [Function("Function1")]
+    public void Run([TimerTrigger("0 */5 * * * *")] TimerInfo myTimer)
+    {
+        _logger.LogInformation("C# Timer trigger function executed at: {ExecutionTime}", DateTime.Now);
     }
 }
